@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Select Post</h2>
+{% for position in positions %}
+    <a href="{% url 'post_dashboard' position.id %}" class="btn btn-primary m-2">
+        {{ position.name }}
+    </a>
+{% endfor %}
+
+</body>
+</html>

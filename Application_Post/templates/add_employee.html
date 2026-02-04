@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add {{ position.name }}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .form-section {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .section-title {
+            font-weight: 600;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="form-section">
+
+        <h4 class="mb-4 text-primary">
+            Add New {{ position.name }}
+        </h4>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Row 1 -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Registration No</label>
+                    <input type="text" name="registration_no" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Posted Date</label>
+                    <input type="date" name="posted_date" class="form-control">
+                </div>
+            </div>
+
+            
+
+            <!-- Row 2 -->
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="full_name" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Gender</label>
+                    <select name="gender" class="form-select">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">NIC</label>
+                    <input type="text" name="nic" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" name="dob" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Internal/External</label>
+                    <select name="applicants" class="form-select">
+                        <option>Internal</option>
+                        <option>External</option>
+                        
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Experience</label>
+                    <textarea name="experience" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Other</label>
+                    <textarea name="other" class="form-control" rows="2"></textarea>
+                </div>
+            </div>
+
+
+            <!-- Row 5 -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control">
+                </div>
+            </div>
+
+            
+            <!-- Qualifications -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="section-title">
+                        Education Qualifications
+                    </div>
+
+                    <div class="row">
+                        {% for q in qualifications %}
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="qualifications"
+                                       value="{{ q.name }}"
+                                       id="q{{ q.id }}">
+                                <label class="form-check-label" for="q{{ q.id }}">
+                                    {{ q.qualifications_name }}
+                                </label>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+                <a href="{% url 'manage_employee' position.id %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Save Employee
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

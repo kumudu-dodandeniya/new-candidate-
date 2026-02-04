@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>{{ position.name }} Employees</h3>
+
+<table class="table table-bordered">
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Qualifications</th>
+<th>Action</th>
+</tr>
+
+{% for emp in employees %}
+<tr>
+<td>{{ emp.full_name }}</td>
+<td>{{ emp.phone }}</td>
+<td>
+    {% for q in emp.qualification %}
+        {{ q }}<br>
+    {% endfor %}
+</td>
+<td>
+    <a href="{% url 'delete_employee' emp.id %}" class="btn btn-danger btn-sm">
+        Delete
+    </a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
