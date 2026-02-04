@@ -82,7 +82,7 @@ class Employee(models.Model):
         verbose_name="NIC"
     )
 
-    email = models.EmailField(unique=True)
+    email = models.EmailField()
     phone = models.CharField(max_length=15)
 
     experience = models.TextField(

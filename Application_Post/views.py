@@ -27,7 +27,8 @@ def add_employee(request, position_id):
             messages.error(request, "This email is already registered.")
             return render(request, "add_employee.html", {
                 "position": position,
-                "qualifications": qualifications
+                "qualifications": qualifications,
+                "form_data": request.POST
             })
 
         employee = Employee.objects.create(
